@@ -1,0 +1,27 @@
+// Each track describes what the visitor is looking at and suggests an observation.
+export const tracks = {
+  hall:['Regardez au-delà du banc. Le portique orange encadre une éolienne dont les trois pales se détachent sur le mur du fond.',
+    'À droite, une malle attend dans l’aile Santé. Sur la table en relief, le billet porte la mention « Retour de 2046 ».',
+    'Choisissez une aile sur le plan. Après votre première découverte, ouvrez le carnet pour retrouver ce que vous avez observé.'],
+  energy:['Devant vous, une éolienne miniature. Regardez sous les pales, jusqu’au socle : c’est là que la maquette montre comment l’électricité rejoint la terre.',
+    'Dans cette aile, vous pouvez aussi tourner un feuillet de l’Accord de Paris et faire passer un nuage sur les toits d’un village réunionnais imaginé en 2041.'],
+  health:['Cette malle, ce tiroir et cette clinique racontent trois manières d’aller à la rencontre des populations.',
+    'Ouvrez d’abord la malle de terrain. Le carnet de tournée explique le rôle des équipes locales dans la surveillance du poliovirus sauvage.'],
+  reserve:['Vous êtes devant la table d’inventaire. Les fiches posées sur le rail portent les identifiants du catalogue Énergie.',
+    'Rejouez le doublon et suivez le crochet orange. Il relie deux fiches qui portent le même identifiant. Le registre conserve votre décision et son motif.'],
+  counter:['Le compteur de cette aile affiche trois réussites. La règle est de compter une réussite par identifiant de catalogue.',
+    'Choisissez « Vérifier ce résultat » pour mettre cette règle à l’épreuve dans la réserve.'],
+  paris:['Devant le pupitre, vous voyez une reconstitution de l’Accord de Paris. Sur le mur, une photographie montre la tribune du Bourget le 12 décembre 2015.',
+    'Tournez le feuillet. L’article 2 fixe un objectif de température commun et rappelle le point de comparaison : les niveaux préindustriels.'],
+  hornsea:['Suivez le mât jusqu’au moyeu. C’est autour de cette pièce que tournent les trois pales de Hornsea 2.',
+    'Tournez la manivelle, puis soulevez le volet du socle. Le câble qui apparaît poursuit le trajet de l’électricité vers la terre.',
+    'Faites un pas de côté. Vous apercevez l’arrière de la nacelle et, au premier plan, une coupe du câble.'],
+  solar:['Cette maquette est une fiction prospective située dans les Hauts de La Réunion en 2041. Repérez l’école, les maisons et l’atelier.',
+    'Faites passer le nuage sur les toits. L’alimentation des bâtiments continue et la batterie prend le relais des panneaux.'],
+  polio:['Ouvrez la malle. La carte et le carnet évoquent le travail mené de village en village pour vacciner et surveiller les cas suspects.',
+    'Feuilletez le carnet. Le jalon de 2020 concerne le poliovirus sauvage autochtone et les 47 États de la Région africaine de l’OMS.'],
+  malaria:['Le tiroir déroule trois volets. À chaque cran apparaît un pays du programme pilote : le Ghana, le Kenya, puis le Malawi.',
+    'Allez jusqu’au dernier cran pour lire la recommandation de l’OMS du 6 octobre 2021 et découvrir comment l’expérience des services de santé l’a éclairée.'],
+  clinic:['Cette clinique mobile est une fiction prospective située en 2043. Dépliez l’auvent pour installer un espace de consultation.',
+    'Déplacez le repère du marché à l’école, puis à la place. À chaque halte, écoutez ce que les habitants apportent à la décision sur les prochains lieux de soins.']
+};

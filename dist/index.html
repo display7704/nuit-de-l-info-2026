@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#191917"><meta name="description" content="Visitez le Musée des réussites de l’Humanité. Six pièces à manipuler entre histoire et fiction, de 2006 à 2046.">
+  <title>Musée des réussites de l’Humanité · 2006—2046</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ff7900'/%3E%3Ctext x='3' y='25' font-family='Arial' font-weight='900' font-size='27'%3EM%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css"><link rel="stylesheet" href="./detective.css">
+  <link rel="stylesheet" href="./plan.css"><link rel="stylesheet" href="./carnet.css">
+  <script type="module" src="./musee.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#experience">Accéder à la visite</a>
+  <header class="mast"><div class="mast-inner">
+    <a class="brand" href="#hall" aria-label="Musée des réussites, retour au hall"><strong>Musée<span>.</span></strong><span class="brand-tag">des réussites<br>de l’Humanité</span></a>
+    <nav aria-label="Navigation principale"><a id="visit-link" class="nav-link" href="#hall" aria-current="page">La visite</a><button type="button" class="nav-link" data-dialog="collection">Collection</button><button type="button" class="nav-link notebook-link" data-dialog="notebook">Carnet <span class="nb-count" data-count>0/6</span></button><button type="button" class="mode-btn" id="mode-toggle" aria-pressed="false">Mode texte</button></nav>
+  </div></header>
+  <main>
+    <section id="experience" class="experience" aria-label="Visite du musée">
+      <section id="cartel" class="cartel" aria-label="Cartel de la visite"><p class="eyebrow"><i></i> Exposition permanente</p><h1>Musée des réussites de l’Humanité<span>.</span></h1></section>
+      <section id="viewer" class="viewer" aria-label="Espace de visite">
+        <div class="world-stage" id="world-stage">
+          <canvas id="world" tabindex="0" aria-label="Musée en trois dimensions. Faites glisser pour regarder, utilisez les flèches pour marcher. Le plan du musée donne aussi accès à chaque espace."></canvas>
+          <div class="view-label"><span class="live-dot"></span><span id="view-location">Hall d’accueil</span></div>
+          <div id="skip-wrap" hidden><button type="button" id="skip">Passer le trajet</button></div>
+          <div id="walk-controls" hidden aria-label="Commandes de déplacement">
+            <span class="walk-hint">Appui bref pour un pas, long pour continuer</span>
+            <button type="button" data-move="left">Gauche</button><button type="button" data-move="forward">Avancer</button><button type="button" data-move="right">Droite</button>
+            <button type="button" data-move="lookLeft">Tourner à gauche</button><button type="button" data-move="back">Reculer</button><button type="button" data-move="lookRight">Tourner à droite</button>
+          </div>
+          <div id="text-view" hidden></div>
+        </div>
+        <div class="viewer-tools"><span class="view-mode" id="view-mode">Visite 3D</span><span class="view-hint">Glisser pour regarder · ZQSD pour marcher</span><div class="viewer-actions"><button type="button" id="audio-toggle" aria-controls="audio-guide" aria-expanded="false">Audioguide</button><button type="button" data-dialog="plan">Plan</button><button type="button" id="side-view" hidden>Pas de côté</button><button type="button" id="walk-toggle" aria-expanded="false" aria-controls="walk-controls">Déplacement</button><button type="button" class="expand" id="expand" aria-label="Agrandir la visite" title="Agrandir la visite"><span aria-hidden="true"></span></button></div></div>
+        <section id="audio-guide" hidden aria-labelledby="audio-heading">
+          <div class="sound-caption"><span>Audioguide</span><button type="button" data-close-audio>Fermer</button></div>
+          <div class="sound-title"><h2 id="audio-heading" tabindex="-1"></h2><div class="sound-controls"><span data-audio-time aria-hidden="true"></span><button class="audio-play" type="button" data-playback>Écouter</button></div></div>
+          <ol aria-label="Transcription de la piste"></ol><p data-voice-status role="status"></p>
+        </section>
+      </section>
+      <div id="inventory-panel" hidden></div>
+    </section>
+    <section class="orientation" aria-label="Orientation et billet">
+      <article class="ticket" aria-label="Billet de visite, Retour de 2046">
+        <div class="ticket-main"><div class="ticket-overline">Billet de visite <span>／</span> Aller simple</div><div class="ticket-title">Retour de <b>2046</b></div><div class="ticket-meta"><button type="button" data-dialog="notebook" class="ticket-carnet">Ouvrir mon carnet <b data-count>0/6</b></button></div></div>
+        <div class="ticket-etch" aria-hidden="true"><canvas id="ticket-art"></canvas></div>
+        <div class="ticket-stub" aria-hidden="true"><span>MRH — 2046</span><i></i></div>
+      </article>
+      <div class="floor-nav"><div class="section-caption"><h2>Plan du musée</h2><button class="open-plan" type="button" data-dialog="plan">Agrandir le plan</button></div><div class="orientation-spread"><div id="map-compact"></div>
+        <nav id="room-list" aria-label="Plan du musée">
+          <a href="#hall"><b>00</b><span>Hall d’accueil</span></a><a href="#energy"><b>01</b><span>Énergie et climat</span></a><a href="#health"><b>02</b><span>Santé et solidarités</span></a><a href="#reserve"><b>03</b><span>Réserve d’inventaire</span></a>
+        </nav></div>
+      </div>
+    </section>
+    <section id="fonds-photo" class="photo-wall" aria-labelledby="fonds-heading">
+      <div class="photo-section-title"><div><p class="eyebrow"><i></i> Archives du hall</p><h2 id="fonds-heading">Le fonds photographique</h2></div><button type="button" class="secondary" id="view-prints">Voir l’accrochage en 3D</button></div>
+      <div id="photo-grid" class="print-grid"></div>
+    </section>
+  </main>
+  <footer><span>Nuit de l’Info 2026</span><button type="button" data-dialog="credits">Sources et crédits</button></footer>
+  <dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-top"><span class="eyebrow"><i></i> Musée des réussites</span><button type="button" id="dialog-close">Fermer</button></div><div id="dialog-body"></div></dialog>
+  <div id="announce" role="status" aria-live="polite" class="sr"></div>
+  <noscript>Activez JavaScript pour manipuler les maquettes et consulter le registre de l’inventaire.</noscript>
+</body></html>

@@ -1,0 +1,19 @@
+{
+  "name": "musee-des-reussites",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 4176 --bind 127.0.0.1",
+    "test": "node --test *.test.mjs",
+    "build": "node scripts/build.mjs",
+    "test:visite": "node tests/visite-browser.cjs",
+    "captures": "node tests/captures-browser.cjs",
+    "test:enquete": "node tests/detective-browser.cjs",
+    "test:mouvement": "node tests/mouvement-browser.cjs",
+    "test:enrichissements": "node tests/enrichissements-browser.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

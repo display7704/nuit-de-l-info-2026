@@ -1,0 +1,128 @@
+dialog.notebook-dialog {
+  width: min(940px, calc(100vw - 32px));
+  max-width: none;
+  padding: clamp(18px, 3vw, 36px);
+}
+.notebook {
+  --pencil: #68675e;
+  --folio: #fffef9;
+  color: var(--ink);
+}
+.notebook-cover {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 20px;
+  align-items: end;
+  margin: 24px 0 22px;
+}
+.notebook h2 {
+  margin: 0;
+  font-size: clamp(33px, 4vw, 53px);
+  line-height: .96;
+  letter-spacing: -.061em;
+}
+.notebook-cover p {
+  max-width: 53ch;
+  margin: 13px 0 0;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.notebook-total {
+  min-width: 145px;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--orange);
+  padding: 11px 15px;
+}
+.notebook-total strong {
+  font-size: 35px;
+  line-height: 1;
+  letter-spacing: -.065em;
+}
+.notebook-total strong small { font-size: 21px; }
+.notebook-total > span, .notebook-page-head, .notebook-entry time, .notebook-stamp, .notebook-fiction {
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.3;
+}
+.notebook-total > span { margin-top: 5px; font-weight: 650; }
+.notebook-ticks {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 3px;
+  margin-top: 9px;
+}
+.notebook-ticks i { border: 1px solid currentColor; height: 5px; }
+.notebook-ticks .inked { background: currentColor; }
+.notebook-spread {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 1px solid #a6a397;
+  border-bottom: 4px double #a6a397;
+  background: var(--folio);
+}
+.notebook-spread::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  border-left: 1px solid #a6a397;
+  box-shadow: -2px 0 0 #e7e4da, 2px 0 0 #edeae2;
+  pointer-events: none;
+}
+.notebook-page { min-width: 0; padding: 20px clamp(14px, 2.2vw, 28px) 7px; }
+.notebook-page-head, .notebook-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+.notebook-page-head {
+  color: var(--pencil);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.notebook-page-head span:first-child { border-bottom: 3px solid var(--orange); padding-bottom: 4px; }
+.notebook .notebook-page h3 {
+  margin: 12px 0 14px;
+  font-size: clamp(21px, 2vw, 27px);
+  line-height: 1.08;
+  letter-spacing: -.045em;
+}
+.notebook-page ul { list-style: none; margin: 0; padding: 0; }
+.notebook-entry { padding: 13px 0; border-top: 1px solid #d5d2c7; }
+.notebook-entry time { color: var(--pencil); }
+.notebook-stamp { display: inline-flex; gap: 6px; align-items: center; color: var(--pencil); }
+.notebook-stamp i {
+  display: inline-grid;
+  place-items: center;
+  width: 13px;
+  height: 13px;
+  border: 1px dashed currentColor;
+  font: normal 700 10px/1 Arial, sans-serif;
+}
+.notebook-entry[data-found="true"] .notebook-stamp { color: var(--ink); }
+.notebook-entry[data-found="true"] .notebook-stamp i { background: var(--orange); border-style: solid; }
+.notebook-entry h4 { margin: 6px 0 5px; font-size: 18px; letter-spacing: -.035em; line-height: 1.14; }
+.notebook-entry h4 a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.notebook-entry h4 a:hover { text-decoration-thickness: 2px; }
+.notebook-entry p { margin: 5px 0 0; font-size: 14px; line-height: 1.45; color: #45443d; }
+.notebook-fiction { display: inline-block; font-weight: 650; }
+.notebook-storage { margin: 14px 0 0; font-size: 13px; }
+@media (max-width: 650px) {
+  dialog.notebook-dialog { width: calc(100vw - 20px); padding: 16px; }
+  .notebook-cover { grid-template-columns: 1fr; gap: 12px; margin: 19px 0 15px; }
+  .notebook-total { flex-direction: row; align-items: center; justify-content: flex-start; gap: 9px; }
+  .notebook-total > span { margin: 0; }
+  .notebook-total strong { font-size: 24px; }
+  .notebook-total strong small { font-size: 16px; }
+  .notebook-ticks { margin: 0 0 0 auto; min-width: 43px; }
+  .notebook-spread { display: block; }
+  .notebook-spread::after { display: none; }
+  .notebook-page + .notebook-page { border-top: 3px double #a6a397; }
+}
